@@ -1,6 +1,6 @@
 import { ArrowRight, ArrowUpRight, Asterisk, Plus } from "lucide-react";
 import { PageContainer } from "@/src/components/layout/page-container";
-import { DictionarySearch } from "@/src/components/ui/dictionary-search";
+import { DictionarySearch } from "@/src/components/(shared)/dictionary-search";
 import styles from "./hero-section.module.css";
 
 export function HeroSection() {
