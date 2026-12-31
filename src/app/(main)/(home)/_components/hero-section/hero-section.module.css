@@ -1,0 +1,360 @@
+.scene {
+  position: relative;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  isolation: isolate;
+}
+
+.geometry {
+  grid-area: 1 / 1 / 3 / -1;
+  background: var(--surface-white);
+  border-radius: 22px;
+  clip-path: polygon(0 0, 100% 0, 100% 53%, 72% 53%, 66% 63%, 66% 100%, 0 100%);
+  clip-path: shape(
+    from 0 0,
+    line to 100% 0,
+    line to 100% 53%,
+    line to 72% 53%,
+    curve to 66% 63% with 66% 53%,
+    line to 66% 100%,
+    line to 0 100%,
+    close
+  );
+  z-index: -1;
+}
+
+.headline {
+  grid-area: 1 / 1 / 3 / -1;
+  position: relative;
+  z-index: 1;
+  padding: clamp(3.75rem, 15cqw, 8rem) 0 clamp(2.5rem, 9cqw, 5rem) 6cqw;
+  color: #080808;
+  font-size: clamp(2.2rem, 8.7cqw, 4.5rem);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.07em;
+  pointer-events: none;
+}
+
+.headline span {
+  color: #666;
+}
+
+.kanji {
+  grid-area: 1 / 2;
+  margin: 4cqw 5cqw 0 0;
+  justify-self: end;
+  align-self: start;
+  color: #080808;
+  font-size: clamp(1.35rem, 5cqw, 2.5rem);
+  line-height: 1;
+  font-weight: 700;
+}
+
+.kana {
+  display: none;
+}
+
+.sphere {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: end;
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 31cqw;
+  aspect-ratio: 1;
+  border-radius: 16%;
+  background: #000;
+}
+
+.sphere img {
+  filter: brightness(2.75);
+
+  width: 84%;
+  height: auto;
+}
+
+.action {
+  grid-area: 3 / 2;
+  align-self: start;
+  justify-self: end;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  width: clamp(3rem, 11cqw, 4.5rem);
+  aspect-ratio: 1;
+  margin-top: 1rem;
+  padding: 0.8rem;
+  z-index: 1;
+  border-radius: 17%;
+  background: var(--surface-white);
+  color: #080808;
+  transition: background-color 160ms ease;
+}
+
+.action:hover {
+  background: #d4d4d4;
+}
+
+.action:focus-visible {
+  outline-color: white;
+}
+
+.action svg {
+  width: 100%;
+  height: auto;
+}
+
+.lookup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 1rem;
+  grid-area: 3 / 1 / 5 / -1;
+  margin-top: 1.65rem;
+}
+
+.pixelArrow {
+  width: clamp(3rem, 12cqw, 5rem);
+  aspect-ratio: 12 / 10;
+  transform: rotate(90deg);
+  background: var(--surface-white);
+  clip-path: polygon(
+    54% 0,
+    69% 0,
+    69% 10%,
+    77% 10%,
+    77% 20%,
+    85% 20%,
+    85% 30%,
+    92% 30%,
+    92% 40%,
+    100% 40%,
+    100% 60%,
+    92% 60%,
+    92% 70%,
+    85% 70%,
+    85% 80%,
+    77% 80%,
+    77% 90%,
+    69% 90%,
+    69% 100%,
+    54% 100%,
+    54% 85%,
+    62% 85%,
+    62% 75%,
+    69% 75%,
+    69% 65%,
+    77% 65%,
+    77% 60%,
+    0 60%,
+    0 40%,
+    77% 40%,
+    77% 35%,
+    69% 35%,
+    69% 25%,
+    62% 25%,
+    62% 15%,
+    54% 15%
+  );
+}
+
+.features {
+  display: grid;
+  grid-area: 5 / 1 / 6 / -1;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.features section {
+  scroll-margin-top: 1rem;
+}
+
+.features svg {
+  width: 1.5em;
+  height: 1.5em;
+  margin-bottom: 0.45em;
+}
+
+.features h2 {
+  margin-bottom: 0.3em;
+  font-size: 1.14em;
+  font-weight: 500;
+}
+
+.features p {
+  color: #d4d4d4;
+  line-height: 1.38;
+}
+
+@media (min-width: 960px) {
+  .scene {
+    display: block;
+    aspect-ratio: 5 / 3;
+  }
+
+  .geometry {
+    position: absolute;
+    inset: 0;
+    border-radius: 0;
+    clip-path: polygon(
+      0 0,
+      67.2% 0,
+      67.2% 25%,
+      83.4% 25%,
+      83.4% 50.4%,
+      67.2% 50.4%,
+      67.2% 73.9%,
+      83.4% 73.9%,
+      83.4% 100%,
+      67.5% 100%,
+      67.5% 73.9%,
+      52.3% 73.9%,
+      52.3% 49.8%,
+      36.6% 49.8%,
+      36.6% 73.5%,
+      24.2% 73.5%,
+      24.2% 61.5%,
+      0 61.5%
+    );
+    clip-path: shape(
+      from 2.2% 0,
+      line to 65% 0,
+      curve to 67.2% 3.7% with 67.2% 0,
+      line to 67.2% 21.3%,
+      curve to 69.4% 25% with 67.2% 25%,
+      line to 81.2% 25%,
+      curve to 83.4% 28.7% with 83.4% 25%,
+      line to 83.4% 46.7%,
+      curve to 81.2% 50.4% with 83.4% 50.4%,
+      line to 69.4% 50.4%,
+      curve to 67.2% 54.1% with 67.2% 50.4%,
+      line to 67.2% 70.2%,
+      curve to 69.4% 73.9% with 67.2% 73.9%,
+      line to 81.2% 73.9%,
+      curve to 83.4% 77.6% with 83.4% 73.9%,
+      line to 83.4% 96.3%,
+      curve to 81.2% 100% with 83.4% 100%,
+      line to 69.7% 100%,
+      curve to 67.5% 96.3% with 67.5% 100%,
+      line to 67.5% 77.6%,
+      curve to 65.3% 73.9% with 67.5% 73.9%,
+      line to 54.5% 73.9%,
+      curve to 52.3% 70.2% with 52.3% 73.9%,
+      line to 52.3% 53.5%,
+      curve to 50.1% 49.8% with 52.3% 49.8%,
+      line to 38.8% 49.8%,
+      curve to 36.6% 53.5% with 36.6% 49.8%,
+      line to 36.6% 69.8%,
+      curve to 34.4% 73.5% with 36.6% 73.5%,
+      line to 26.4% 73.5%,
+      curve to 24.2% 69.8% with 24.2% 73.5%,
+      line to 24.2% 65.2%,
+      curve to 22% 61.5% with 24.2% 61.5%,
+      line to 2.2% 61.5%,
+      curve to 0 57.8% with 0 61.5%,
+      line to 0 3.7%,
+      curve to 2.2% 0 with 0 0,
+      close
+    );
+  }
+
+  .headline {
+    position: absolute;
+    top: 16%;
+    left: 3.7%;
+    padding: 0;
+    font-size: 5.2cqw;
+  }
+
+  .kanji,
+  .kana {
+    position: absolute;
+    display: block;
+    margin: 0;
+    color: #080808;
+    font-size: 4.6cqw;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .kanji {
+    top: 8%;
+    right: 35.6%;
+  }
+
+  .kana {
+    top: 61.8%;
+    left: 25.9%;
+  }
+
+  .sphere {
+    position: absolute;
+    top: 25%;
+    left: 52.4%;
+    width: 15%;
+    border-radius: 14.5%;
+  }
+
+  .action {
+    position: absolute;
+    inset: 0 0 auto auto;
+    width: 13.8%;
+    height: 24.8%;
+    margin: 0;
+    padding: 3%;
+    border-radius: 2.2cqw;
+  }
+
+  .action svg {
+    width: 4.5cqw;
+  }
+
+  .lookup {
+    position: absolute;
+    bottom: 4.6%;
+    left: 0;
+    width: 51%;
+    gap: 2.2cqw;
+    --search-height: 6.25cqw;
+    --search-gap: 1.2cqw;
+    --search-padding: max(0.35rem, 0.9cqw);
+    --search-font: max(1rem, 1.5cqw);
+    --search-button-size: max(2.75rem, 4cqw);
+    margin: 0;
+  }
+
+  .pixelArrow {
+    width: 9.8cqw;
+    margin-left: 0.35cqw;
+    transform: none;
+  }
+
+  .features {
+    display: contents;
+    font-size: max(0.85rem, 1.35cqw);
+  }
+
+  .features section {
+    position: absolute;
+    width: var(--feature-width, 13.8%);
+  }
+
+  .characters {
+    top: 1.5%;
+    left: 69%;
+  }
+
+  .sentences {
+    top: 77.2%;
+    left: 54.6%;
+    --feature-width: 12%;
+  }
+
+  .anime {
+    top: 60%;
+    right: 0;
+  }
+}

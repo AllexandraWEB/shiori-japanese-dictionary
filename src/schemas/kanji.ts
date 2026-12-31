@@ -1,0 +1,11 @@
+import { z } from "zod";
+
+export const kanjiApiSchema = z.object({
+  kanji: z.string(),
+  meanings: z.array(z.string()),
+  kun_readings: z.array(z.string()),
+  on_readings: z.array(z.string()),
+  stroke_count: z.number().int().positive(),
+  jlpt: z.number().int().nullish(),
+  grade: z.number().int().nullish(),
+});
