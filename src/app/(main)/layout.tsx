@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { Header } from "@/src/components/layout/header";
 import { Footer } from "@/src/components/layout/footer";
 
 export default function MainLayout({ children }: { children: ReactNode }) {
@@ -11,10 +10,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
       >
         Skip to content
       </a>
-      <Header />
-      <main id="main-content" className="my-[clamp(1.75rem,3.8vw,5rem)]">
-        {children}
-      </main>
+      {children}
       <Footer />
     </>
   );
