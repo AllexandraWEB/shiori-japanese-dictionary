@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { AudioPlayer } from "@/src/components/japanese/audio-player";
-import { Furigana } from "@/src/components/japanese/furigana";
+import { AudioPlayer } from "@/src/components/(japanese)/audio-player";
+import { Furigana } from "@/src/components/(japanese)/furigana";
 import { cn } from "@/src/lib/utils";
 import type { DictionaryEntry } from "@/src/types/dictionary";
 import { ExampleSentences } from "./example-sentences";

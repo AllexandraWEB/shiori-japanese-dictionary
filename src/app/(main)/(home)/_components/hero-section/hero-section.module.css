@@ -2,167 +2,112 @@
   position: relative;
   container-type: inline-size;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
   isolation: isolate;
 }
 
 .geometry {
   grid-area: 1 / 1 / 3 / -1;
-  background: var(--surface-white);
+  background: #f7f7f7;
   border-radius: 22px;
-  clip-path: polygon(0 0, 100% 0, 100% 53%, 72% 53%, 66% 63%, 66% 100%, 0 100%);
-  clip-path: shape(
-    from 0 0,
-    line to 100% 0,
-    line to 100% 53%,
-    line to 72% 53%,
-    curve to 66% 63% with 66% 53%,
-    line to 66% 100%,
-    line to 0 100%,
-    close
-  );
   z-index: -1;
 }
 
 .headline {
-  grid-area: 1 / 1 / 3 / -1;
-  position: relative;
-  z-index: 1;
-  padding: clamp(3.75rem, 15cqw, 8rem) 0 clamp(2.5rem, 9cqw, 5rem) 6cqw;
+  grid-area: 1 / 1;
+  padding: 4.5rem 1rem 0;
   color: #080808;
-  font-size: clamp(2.2rem, 8.7cqw, 4.5rem);
-  font-weight: 500;
-  line-height: 0.96;
+  text-align: center;
+  font-size: clamp(2rem, 6.7cqw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.03;
   letter-spacing: -0.07em;
-  pointer-events: none;
+  text-wrap: balance;
 }
 
 .headline span {
-  color: #666;
+  color: #737373;
+}
+
+.kanji,
+.kana {
+  color: #080808;
+  font-size: clamp(1.35rem, 5.6cqw, 6rem);
+  line-height: 1;
+  font-weight: 800;
 }
 
 .kanji {
-  grid-area: 1 / 2;
-  margin: 4cqw 5cqw 0 0;
+  grid-area: 1 / 1;
   justify-self: end;
   align-self: start;
-  color: #080808;
-  font-size: clamp(1.35rem, 5cqw, 2.5rem);
-  line-height: 1;
-  font-weight: 700;
+  margin: 1.25rem;
 }
 
 .kana {
   display: none;
 }
 
-.sphere {
-  grid-area: 1 / 2 / 3 / 3;
-  align-self: end;
-  justify-self: end;
+.action {
+  grid-area: 1 / 1;
+  align-self: start;
+  justify-self: start;
   display: grid;
   place-items: center;
-  width: 31cqw;
+  width: 2.75rem;
   aspect-ratio: 1;
-  border-radius: 16%;
-  background: #000;
-}
-
-.sphere img {
-  filter: brightness(2.75);
-
-  width: 84%;
-  height: auto;
-}
-
-.action {
-  grid-area: 3 / 2;
-  align-self: start;
-  justify-self: end;
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-end;
-  width: clamp(3rem, 11cqw, 4.5rem);
-  aspect-ratio: 1;
-  margin-top: 1rem;
-  padding: 0.8rem;
-  z-index: 1;
-  border-radius: 17%;
-  background: var(--surface-white);
+  margin: 0.65rem;
+  border-radius: 20%;
+  background: #f7f7f7;
   color: #080808;
-  transition: background-color 160ms ease;
 }
 
 .action:hover {
   background: #d4d4d4;
 }
 
-.action:focus-visible {
-  outline-color: white;
-}
-
 .action svg {
-  width: 100%;
+  width: 34%;
   height: auto;
 }
 
 .lookup {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  position: relative;
+  grid-area: 2 / 1;
   min-width: 0;
-  gap: 1rem;
-  grid-area: 3 / 1 / 5 / -1;
-  margin-top: 1.65rem;
+  margin: 1.5rem 1rem;
+  color: #080808;
+  --search-height: 3.25rem;
+  --search-padding: 0.25rem;
 }
 
-.pixelArrow {
-  width: clamp(3rem, 12cqw, 5rem);
-  aspect-ratio: 12 / 10;
-  transform: rotate(90deg);
-  background: var(--surface-white);
-  clip-path: polygon(
-    54% 0,
-    69% 0,
-    69% 10%,
-    77% 10%,
-    77% 20%,
-    85% 20%,
-    85% 30%,
-    92% 30%,
-    92% 40%,
-    100% 40%,
-    100% 60%,
-    92% 60%,
-    92% 70%,
-    85% 70%,
-    85% 80%,
-    77% 80%,
-    77% 90%,
-    69% 90%,
-    69% 100%,
-    54% 100%,
-    54% 85%,
-    62% 85%,
-    62% 75%,
-    69% 75%,
-    69% 65%,
-    77% 65%,
-    77% 60%,
-    0 60%,
-    0 40%,
-    77% 40%,
-    77% 35%,
-    69% 35%,
-    69% 25%,
-    62% 25%,
-    62% 15%,
-    54% 15%
-  );
+.lookup form {
+  border: 2px solid currentColor;
+}
+
+.lookup form:focus-within {
+  outline: 2px solid #737373;
+  outline-offset: 3px;
+}
+
+.lookup input::placeholder {
+  color: #444;
+}
+
+.lookup button {
+  background: #101010;
+}
+
+.lookup button:hover {
+  background: #404040;
+}
+
+.lookup [role="listbox"] {
+  color: white;
 }
 
 .features {
   display: grid;
-  grid-area: 5 / 1 / 6 / -1;
+  grid-area: 3 / 1;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   gap: 1.5rem;
   margin-top: 2rem;
@@ -173,100 +118,83 @@
 }
 
 .features svg {
-  width: 1.5em;
-  height: 1.5em;
+  width: 1.2em;
+  height: 1.2em;
   margin-bottom: 0.45em;
 }
 
 .features h2 {
   margin-bottom: 0.3em;
-  font-size: 1.14em;
-  font-weight: 500;
+  font-size: 1.16em;
+  font-weight: 600;
 }
 
 .features p {
   color: #d4d4d4;
-  line-height: 1.38;
+  line-height: 1.3;
 }
 
 @media (min-width: 960px) {
   .scene {
     display: block;
-    aspect-ratio: 5 / 3;
+    width: 93%;
+    margin-inline: auto;
+    aspect-ratio: 1432 / 772;
   }
 
   .geometry {
     position: absolute;
     inset: 0;
     border-radius: 0;
-    clip-path: polygon(
-      0 0,
-      67.2% 0,
-      67.2% 25%,
-      83.4% 25%,
-      83.4% 50.4%,
-      67.2% 50.4%,
-      67.2% 73.9%,
-      83.4% 73.9%,
-      83.4% 100%,
-      67.5% 100%,
-      67.5% 73.9%,
-      52.3% 73.9%,
-      52.3% 49.8%,
-      36.6% 49.8%,
-      36.6% 73.5%,
-      24.2% 73.5%,
-      24.2% 61.5%,
-      0 61.5%
-    );
+    clip-path: polygon(21% 12.3%, 54% 12.3%, 54% 0, 77.6% 0, 77.6% 28.6%, 99% 28.6%, 99% 52.1%, 84.3% 52.1%, 84.3% 79%, 65.6% 79%, 65.6% 87%, 39% 87%, 39% 98.7%, 17.2% 98.7%, 17.2% 63.4%, 3.7% 63.4%, 3.7% 38.6%, 21% 38.6%);
     clip-path: shape(
-      from 2.2% 0,
-      line to 65% 0,
-      curve to 67.2% 3.7% with 67.2% 0,
-      line to 67.2% 21.3%,
-      curve to 69.4% 25% with 67.2% 25%,
-      line to 81.2% 25%,
-      curve to 83.4% 28.7% with 83.4% 25%,
-      line to 83.4% 46.7%,
-      curve to 81.2% 50.4% with 83.4% 50.4%,
-      line to 69.4% 50.4%,
-      curve to 67.2% 54.1% with 67.2% 50.4%,
-      line to 67.2% 70.2%,
-      curve to 69.4% 73.9% with 67.2% 73.9%,
-      line to 81.2% 73.9%,
-      curve to 83.4% 77.6% with 83.4% 73.9%,
-      line to 83.4% 96.3%,
-      curve to 81.2% 100% with 83.4% 100%,
-      line to 69.7% 100%,
-      curve to 67.5% 96.3% with 67.5% 100%,
-      line to 67.5% 77.6%,
-      curve to 65.3% 73.9% with 67.5% 73.9%,
-      line to 54.5% 73.9%,
-      curve to 52.3% 70.2% with 52.3% 73.9%,
-      line to 52.3% 53.5%,
-      curve to 50.1% 49.8% with 52.3% 49.8%,
-      line to 38.8% 49.8%,
-      curve to 36.6% 53.5% with 36.6% 49.8%,
-      line to 36.6% 69.8%,
-      curve to 34.4% 73.5% with 36.6% 73.5%,
-      line to 26.4% 73.5%,
-      curve to 24.2% 69.8% with 24.2% 73.5%,
-      line to 24.2% 65.2%,
-      curve to 22% 61.5% with 24.2% 61.5%,
-      line to 2.2% 61.5%,
-      curve to 0 57.8% with 0 61.5%,
-      line to 0 3.7%,
-      curve to 2.2% 0 with 0 0,
+      from 25% 12.3%,
+      line to 51.3% 12.3%,
+      curve to 54% 7.5% with 54% 12.3%,
+      line to 54% 6%,
+      curve to 57.3% 0 with 54% 0,
+      line to 73.4% 0,
+      curve to 77.6% 8% with 77.6% 0,
+      line to 77.6% 22.7%,
+      curve to 81% 28.6% with 77.6% 28.6%,
+      line to 95.8% 28.6%,
+      curve to 99% 34.4% with 99% 28.6%,
+      line to 99% 46.3%,
+      curve to 95.8% 52.1% with 99% 52.1%,
+      line to 87.6% 52.1%,
+      curve to 84.3% 58% with 84.3% 52.1%,
+      line to 84.3% 73%,
+      curve to 81% 79% with 84.3% 79%,
+      line to 69% 79%,
+      curve to 65.6% 83% with 65.6% 79%,
+      curve to 62.2% 87% with 65.6% 87%,
+      line to 41.8% 87%,
+      curve to 39% 92% with 39% 87%,
+      line to 39% 93%,
+      curve to 35.6% 98.7% with 39% 98.7%,
+      line to 21% 98.7%,
+      curve to 17.2% 91.7% with 17.2% 98.7%,
+      line to 17.2% 69.5%,
+      curve to 13.8% 63.4% with 17.2% 63.4%,
+      line to 7.4% 63.4%,
+      curve to 3.7% 56.9% with 3.7% 63.4%,
+      line to 3.7% 46%,
+      curve to 7.8% 38.6% with 3.7% 38.6%,
+      line to 17% 38.6%,
+      curve to 21% 30.7% with 21% 38.6%,
+      line to 21% 19.3%,
+      curve to 25% 12.3% with 21% 12.3%,
       close
     );
   }
 
   .headline {
     position: absolute;
-    top: 16%;
-    left: 3.7%;
+    top: 26.4%;
+    left: 20%;
+    width: 60%;
     padding: 0;
-    font-size: 5.2cqw;
+    font-size: 5.55cqw;
   }
 
   .kanji,
@@ -274,87 +202,74 @@
     position: absolute;
     display: block;
     margin: 0;
-    color: #080808;
-    font-size: 4.6cqw;
-    font-weight: 700;
-    line-height: 1;
   }
 
   .kanji {
-    top: 8%;
-    right: 35.6%;
+    top: 4.5%;
+    right: 26.5%;
   }
 
   .kana {
-    top: 61.8%;
-    left: 25.9%;
-  }
-
-  .sphere {
-    position: absolute;
-    top: 25%;
-    left: 52.4%;
-    width: 15%;
-    border-radius: 14.5%;
+    top: 82.5%;
+    left: 21.3%;
   }
 
   .action {
     position: absolute;
-    inset: 0 0 auto auto;
-    width: 13.8%;
-    height: 24.8%;
+    top: 6.6%;
+    left: 1.8%;
+    width: 13.5%;
     margin: 0;
-    padding: 3%;
-    border-radius: 2.2cqw;
-  }
-
-  .action svg {
-    width: 4.5cqw;
   }
 
   .lookup {
     position: absolute;
-    bottom: 4.6%;
-    left: 0;
-    width: 51%;
-    gap: 2.2cqw;
-    --search-height: 6.25cqw;
-    --search-gap: 1.2cqw;
-    --search-padding: max(0.35rem, 0.9cqw);
-    --search-font: max(1rem, 1.5cqw);
-    --search-button-size: max(2.75rem, 4cqw);
+    top: 53.1%;
+    left: 20.4%;
+    width: 59.2%;
     margin: 0;
+    --search-height: 6.25cqw;
+    --search-gap: 1.8cqw;
+    --search-padding: 0.65cqw;
+    --search-font: 2.05cqw;
+    --search-button-size: 4.65cqw;
   }
 
-  .pixelArrow {
-    width: 9.8cqw;
-    margin-left: 0.35cqw;
-    transform: none;
+  .lookup form > svg {
+    width: 2.6cqw;
+    height: 2.6cqw;
+    margin-left: 1.55cqw;
+  }
+
+  .lookup button svg {
+    width: 2.15cqw;
+    height: 2.15cqw;
   }
 
   .features {
     display: contents;
-    font-size: max(0.85rem, 1.35cqw);
+    font-size: max(0.85rem, 1.55cqw);
   }
 
   .features section {
     position: absolute;
-    width: var(--feature-width, 13.8%);
   }
 
   .characters {
-    top: 1.5%;
-    left: 69%;
+    top: 2.4%;
+    left: 82.3%;
+    width: 17.7%;
   }
 
   .sentences {
-    top: 77.2%;
-    left: 54.6%;
-    --feature-width: 12%;
+    top: 75.2%;
+    left: 87.9%;
+    width: 12.1%;
   }
 
   .anime {
-    top: 60%;
-    right: 0;
+    top: 74%;
+    left: 0;
+    width: 16.5%;
   }
 }

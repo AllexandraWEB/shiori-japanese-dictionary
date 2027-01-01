@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { PageContainer } from "@/src/components/layout/page-container";
+import { PageContainer } from "@/src/components/(layout)/page-container";
 import { QUERY_MAX_LENGTH } from "@/src/lib/japanese/query";
 import { SearchHeader } from "./_components/search-header";
 import { DictionaryResults } from "./_components/dictionary-results";

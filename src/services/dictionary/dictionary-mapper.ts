@@ -10,10 +10,30 @@ export async function mapJishoEntry(
   entry: JishoEntry,
   query: string,
 ): Promise<DictionaryEntry | null> {
-  const forms = entry.japanese.flatMap(({ word, reading }) => {
+  const writtenForms = entry.japanese.flatMap(({ word, reading }) => {
     const written = word || reading;
     return written ? [{ word: written, reading: reading ?? "" }] : [];
   });
+  const kanaForms = writtenForms.flatMap(({ word, reading }) =>
+    reading &&
+    reading !== word &&
+    entry.senses.some(
+      (sense) =>
+        sense.tags.includes("Usually written using kana alone") &&
+        (!sense.restrictions.length ||
+          sense.restrictions.includes(word) ||
+          sense.restrictions.includes(reading)),
+    )
+      ? [{ word: reading, reading }]
+      : [],
+  );
+  const forms = [
+    ...new Map(
+      [...writtenForms, ...kanaForms].map(
+        (form) => [JSON.stringify([form.word, form.reading]), form] as const,
+      ),
+    ).values(),
+  ];
   const comparable = toHiragana(query, { passRomaji: true });
   const primary =
     forms.find(({ word }) => word === query) ??
@@ -47,6 +67,7 @@ export async function mapJishoEntry(
     word,
     reading,
     furigana: segments,
+    forms,
     alternativeSpellings: [
       ...new Set(
         forms.map((form) => form.word).filter((value) => value !== word),

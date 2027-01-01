@@ -10,6 +10,7 @@ const sentence = z.object({
 });
 
 export const tatoebaResponseSchema = z.object({
+  paging: z.object({ next: z.string().nullish() }).optional(),
   data: z.array(
     sentence.extend({
       transcriptions: z

@@ -2,7 +2,7 @@
 
 import { ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Furigana } from "@/src/components/japanese/furigana";
+import { Furigana } from "@/src/components/(japanese)/furigana";
 import type { ExampleSentence } from "@/src/types/dictionary";
 
 type ExampleState =

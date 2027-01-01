@@ -15,9 +15,11 @@ let activeRecording: HTMLAudioElement | undefined;
 export function AudioPlayer({
   text,
   source,
+  showUnavailable = false,
 }: {
   text: string;
   source: AudioSource;
+  showUnavailable?: boolean;
 }) {
   const voice = useSyncExternalStore(
     subscribeToJapaneseVoice,
@@ -34,7 +36,13 @@ export function AudioPlayer({
     };
   }, []);
 
-  if (source.type === "tts" && !voice) return null;
+  if (source.type === "tts" && !voice) {
+    return showUnavailable ? (
+      <span className="text-sm text-neutral-300">
+        Pronunciation audio is unavailable on this device.
+      </span>
+    ) : null;
+  }
   const label = source.type === "recording" ? source.provider : "Synthesized";
 
   function play() {
