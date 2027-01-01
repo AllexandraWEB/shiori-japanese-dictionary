@@ -2,7 +2,7 @@
 
 import Form from "next/form";
 import { ArrowRight, Search, X } from "lucide-react";
-import { useId, useRef, useState, useEffect } from "react";
+import { useId, useRef, useState, useEffect, type ComponentProps } from "react";
 import { normalizeQuery, QUERY_MAX_LENGTH } from "@/src/lib/japanese/query";
 import { cn } from "@/src/lib/utils";
 import { Button } from "../../ui/button";
@@ -90,35 +90,87 @@ export function DictionarySearch({
     router.push(`/dictionary/${encodeURIComponent(suggestion.id)}`);
   }
 
+  const inputHandlers = {
+    onChange: (event) => {
+      event.currentTarget.setCustomValidity("");
+      setValue(event.currentTarget.value);
+      setActiveIndex(-1);
+      setIsOpen(true);
+    },
+    onBlur: closeSuggestions,
+    onCompositionStart: () => {
+      setIsComposing(true);
+      setActiveIndex(-1);
+    },
+    onCompositionEnd: (event) => {
+      setValue(event.currentTarget.value);
+      setIsComposing(false);
+      setIsOpen(true);
+    },
+    onKeyDown: (event) => {
+      if (isComposing || event.nativeEvent.isComposing) return;
+
+      if (event.key === "Escape" && isOpen) {
+        event.preventDefault();
+        closeSuggestions();
+        return;
+      }
+
+      if (event.key === "Enter" && activeSuggestion) {
+        event.preventDefault();
+        selectSuggestion(activeSuggestion);
+        return;
+      }
+
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      if (!query) return;
+
+      event.preventDefault();
+      setIsOpen(true);
+
+      if (suggestions.length === 0) return;
+
+      setActiveIndex((index) => {
+        if (event.key === "ArrowDown") {
+          return (index + 1) % suggestions.length;
+        }
+
+        return index <= 0 ? suggestions.length - 1 : index - 1;
+      });
+    },
+  } satisfies ComponentProps<"input">;
+
+  const handleSubmit: ComponentProps<typeof Form>["onSubmit"] = (event) => {
+    const input = inputRef.current;
+    if (!input) return;
+
+    if (isComposing) {
+      event.preventDefault();
+      return;
+    }
+
+    const normalized = normalizeQuery(input.value);
+    const isEmpty = !normalized;
+
+    input.setCustomValidity(isEmpty ? "Enter a search term." : "");
+
+    if (isEmpty) {
+      event.preventDefault();
+      input.reportValidity();
+      return;
+    }
+
+    input.value = normalized;
+    setValue(normalized);
+    closeSuggestions();
+  };
+
   return (
     <Form
       action="/dictionary"
       role="search"
       aria-label="Dictionary"
-      onSubmit={(event) => {
-        const input = inputRef.current;
-        if (!input) return;
-
-        if (isComposing) {
-          event.preventDefault();
-          return;
-        }
-
-        const normalized = normalizeQuery(input.value);
-        const isEmpty = !normalized;
-
-        input.setCustomValidity(isEmpty ? "Enter a search term." : "");
-
-        if (isEmpty) {
-          event.preventDefault();
-          input.reportValidity();
-          return;
-        }
-
-        input.value = normalized;
-        setValue(normalized);
-        closeSuggestions();
-      }}
+      onSubmit={handleSubmit}
       className={cn(
         "flex w-full min-w-0 items-center rounded-full border border-neutral-500",
         isHeader
@@ -156,53 +208,7 @@ export function DictionarySearch({
         aria-activedescendant={
           activeSuggestion ? `${listId}-${activeIndex}` : undefined
         }
-        onChange={(event) => {
-          event.currentTarget.setCustomValidity("");
-          setValue(event.currentTarget.value);
-          setActiveIndex(-1);
-          setIsOpen(true);
-        }}
-        onBlur={closeSuggestions}
-        onCompositionStart={() => {
-          setIsComposing(true);
-          setActiveIndex(-1);
-        }}
-        onCompositionEnd={(event) => {
-          setValue(event.currentTarget.value);
-          setIsComposing(false);
-          setIsOpen(true);
-        }}
-        onKeyDown={(event) => {
-          if (isComposing || event.nativeEvent.isComposing) return;
-
-          if (event.key === "Escape" && isOpen) {
-            event.preventDefault();
-            closeSuggestions();
-            return;
-          }
-
-          if (event.key === "Enter" && activeSuggestion) {
-            event.preventDefault();
-            selectSuggestion(activeSuggestion);
-            return;
-          }
-
-          if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
-          if (!query) return;
-
-          event.preventDefault();
-          setIsOpen(true);
-
-          if (suggestions.length === 0) return;
-
-          setActiveIndex((index) => {
-            if (event.key === "ArrowDown") {
-              return (index + 1) % suggestions.length;
-            }
-
-            return index <= 0 ? suggestions.length - 1 : index - 1;
-          });
-        }}
+        {...inputHandlers}
         autoComplete="off"
         spellCheck={false}
         required
