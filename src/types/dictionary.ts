@@ -19,6 +19,8 @@ export interface KanjiSummary {
   strokeCount?: number;
   jlptLevel?: number;
   grade?: number;
+  nameReadings?: string[];
+  frequencyRank?: number;
 }
 
 export type AudioSource =
@@ -36,6 +38,7 @@ export interface DictionaryEntry {
   word: string;
   reading: string;
   furigana: FuriganaSegment[];
+  forms: { word: string; reading: string }[];
   alternativeSpellings: string[];
   alternativeReadings: string[];
   isCommon: boolean | null;
@@ -58,6 +61,7 @@ export interface ExampleSentence {
   furigana?: FuriganaSegment[];
   source: string;
   furiganaEditor?: string;
+  matches?: { start: number; end: number }[];
   japaneseCredit: SentenceCredit;
   englishCredit: SentenceCredit;
 }

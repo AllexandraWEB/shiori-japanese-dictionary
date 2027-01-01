@@ -1,0 +1,4 @@
+- [Unicode Unihan 17.0.0](https://www.unicode.org/Public/17.0.0/ucd/Unihan.zip) supplies Mandarin (`kMandarin`), Korean (`kHangul`) and Vietnamese (`kVietnamese`) readings. See UNICODE-LICENSE.txt. The catalog retains these fields for KanjiVG characters and omits the Korean source codes.
+- [Kanji Alive](https://github.com/kanjialive/kanji-data-media/tree/e1e24d39fc43e839948a8c7e99743b0994dedad5) supplies the radical information and demonstration identifiers from `language-data/ka_data.csv`, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The catalog selects these fields and normalizes compatibility radical symbols for display. Video assets are streamed from the Kanji Alive media host.
+
+Regenerate with `python3 scripts/import-kanji-reference.py path/to/Unihan.zip path/to/ka_data.csv`.

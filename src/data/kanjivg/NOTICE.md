@@ -1,0 +1,3 @@
+Shiori's normalized stroke data is adapted from [KanjiVG r20250816](https://github.com/KanjiVG/kanjivg/releases/tag/r20250816), © Ulrich Apel and contributors, under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The JSON adaptation is distributed under the same license. See COPYING for the upstream license.
+
+The import retains path order, stroke number positions and annotated radicals and components. It removes SVG markup and presentation attributes. To regenerate, pass the upstream release tarball to `python3 scripts/import-kanjivg.py`. Alternate glyphs remain separately keyed by their upstream file suffix. Exact compatibility and supplementary code points are looked up without Unicode normalization.

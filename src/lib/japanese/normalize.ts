@@ -1,6 +1,6 @@
 import { isKana, toHiragana } from "wanakana";
 
-export const singleKanji = /^\p{Script=Han}$/u;
+export const singleKanji = /^\p{Script=Han}\p{Variation_Selector}?$/u;
 
 const longVowels: Record<string, string> = {
   ā: "aa",
@@ -29,5 +29,7 @@ export function romajiCandidate(query: string) {
 }
 
 export function kanjiCharacters(value: string) {
-  return [...new Set(value.match(/\p{Script=Han}/gu) ?? [])];
+  return [
+    ...new Set(value.match(/\p{Script=Han}\p{Variation_Selector}?/gu) ?? []),
+  ];
 }

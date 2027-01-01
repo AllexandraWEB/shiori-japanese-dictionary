@@ -20,6 +20,8 @@ export async function fetchKanji(
     meanings: data.meanings,
     kunReadings: data.kun_readings,
     onReadings: data.on_readings,
+    nameReadings: data.name_readings,
+    frequencyRank: data.freq_mainichi_shinbun ?? undefined,
     strokeCount: data.stroke_count,
     jlptLevel: data.jlpt ?? undefined,
     grade: data.grade ?? undefined,
