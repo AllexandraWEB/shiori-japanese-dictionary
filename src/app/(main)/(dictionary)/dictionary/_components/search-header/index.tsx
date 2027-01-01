@@ -3,6 +3,7 @@ import { Bookmark, UserRound } from "lucide-react";
 import { PageContainer } from "@/src/components/layout/page-container";
 import { DictionarySearch } from "@/src/components/(shared)/dictionary-search";
 import { Button } from "@/src/components/ui/button";
+import { gasoekOne } from "@/src/lib/fonts";
 
 export function SearchHeader({ query }: { query: string }) {
   return (
@@ -13,18 +14,11 @@ export function SearchHeader({ query }: { query: string }) {
           aria-label="Shiori Japanese Dictionary home"
           className="flex w-fit items-center gap-3 rounded-sm"
         >
-          <span
-            lang="ja"
-            aria-hidden="true"
-            className="grid size-11 shrink-0 place-items-center rounded-xl bg-white text-2xl font-semibold text-black"
+          <div
+            className={`${gasoekOne.className} text-3xl leading-[0.86] tracking-normal`}
           >
-            文
-          </span>
-          <span className="text-sm leading-tight font-semibold sm:text-base">
-            Japanese
-            <br />
-            Dictionary
-          </span>
+            Shiori
+          </div>
         </Link>
         <div className="col-span-2 row-start-2 min-w-0 md:col-span-1 md:col-start-2 md:row-start-1">
           <DictionarySearch key={query} initialQuery={query} variant="header" />

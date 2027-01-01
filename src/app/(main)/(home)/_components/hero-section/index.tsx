@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Asterisk, Plus } from "lucide-react";
+import { ArrowUpRight, Asterisk, Plus } from "lucide-react";
 import { PageContainer } from "@/src/components/layout/page-container";
 import { DictionarySearch } from "@/src/components/(shared)/dictionary-search";
 import styles from "./hero-section.module.css";
@@ -10,28 +10,17 @@ export function HeroSection() {
         <div className={styles.geometry} aria-hidden="true" />
 
         <h1 id="hero-heading" className={styles.headline}>
-          Japanese,
-          <br />
-          one word
+          Japanese, one word
           <br />
           <span>at a time.</span>
         </h1>
 
         <span className={styles.kanji} lang="ja" aria-hidden="true">
-          漢字
+          日本
         </span>
         <span className={styles.kana} lang="ja" aria-hidden="true">
           かな
         </span>
-        {/* <div className={styles.sphere}>
-          <Image
-            src="/images/word-sphere.png"
-            alt=""
-            width={480}
-            height={480}
-            unoptimized
-          />
-        </div> */}
 
         <a
           className={styles.action}
@@ -42,8 +31,7 @@ export function HeroSection() {
         </a>
 
         <div className={styles.lookup}>
-          <ArrowRight aria-hidden="true" strokeWidth={1.35} className="size-32" />
-          <DictionarySearch inputId="word-search" />
+          <DictionarySearch inputId="word-search" placeholder="Search for a word..." />
         </div>
 
         <div className={styles.features}>

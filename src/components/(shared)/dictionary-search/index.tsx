@@ -18,10 +18,12 @@ type Suggestion = {
 export function DictionarySearch({
   initialQuery = "",
   inputId,
+  placeholder = "Search Japanese or English…",
   variant = "hero",
 }: {
   initialQuery?: string;
   inputId?: string;
+  placeholder?: string;
   variant?: "hero" | "header";
 }) {
   const generatedId = useId();
@@ -145,7 +147,7 @@ export function DictionarySearch({
         id={id}
         name="q"
         type="search"
-        placeholder="Search Japanese or English…"
+        placeholder={placeholder}
         value={value}
         role="combobox"
         aria-autocomplete="list"
