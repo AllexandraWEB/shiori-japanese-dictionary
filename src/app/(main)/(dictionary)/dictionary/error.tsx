@@ -1,6 +1,6 @@
 "use client";
 
-import { PageContainer } from "@/src/components/layout/page-container";
+import { PageContainer } from "@/src/components/(layout)/page-container";
 import { Button } from "@/src/components/ui/button";
 import { SearchHeader } from "./_components/search-header";
 

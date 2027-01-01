@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PageContainer } from "@/src/components/layout/page-container";
-import { Header } from "@/src/components/layout/header";
+import { PageContainer } from "@/src/components/(layout)/page-container";
+import { Header } from "@/src/components/(layout)/header";
 import { singleKanji } from "@/src/lib/japanese/normalize";
 import { decodeRouteSegment } from "@/src/lib/japanese/query";
 import { getKanji } from "@/src/services/kanji/kanji-service";

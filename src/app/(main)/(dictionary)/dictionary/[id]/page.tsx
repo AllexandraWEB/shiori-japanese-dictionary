@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PageContainer } from "@/src/components/layout/page-container";
-import { RecordingCredits } from "@/src/components/japanese/audio-player/recording-credits";
-import { KanjiCard } from "@/src/components/kanji/kanji-card";
+import { PageContainer } from "@/src/components/(layout)/page-container";
+import { RecordingCredits } from "@/src/components/(japanese)/audio-player/recording-credits";
+import { KanjiCard } from "@/src/components/(kanji)/kanji-card";
 import { decodeRouteSegment, QUERY_MAX_LENGTH } from "@/src/lib/japanese/query";
 import {
   enrichEntry,

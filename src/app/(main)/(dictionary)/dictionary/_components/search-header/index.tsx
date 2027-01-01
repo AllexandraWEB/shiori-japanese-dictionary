@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Bookmark, UserRound } from "lucide-react";
-import { PageContainer } from "@/src/components/layout/page-container";
+import { PageContainer } from "@/src/components/(layout)/page-container";
 import { DictionarySearch } from "@/src/components/(shared)/dictionary-search";
 import { Button } from "@/src/components/ui/button";
 import { gasoekOne } from "@/src/lib/fonts";

@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { RecordingCredits } from "@/src/components/japanese/audio-player/recording-credits";
-import { KanjiCard } from "@/src/components/kanji/kanji-card";
+import { RecordingCredits } from "@/src/components/(japanese)/audio-player/recording-credits";
+import { KanjiCard } from "@/src/components/(kanji)/kanji-card";
 import { ProviderError } from "@/src/lib/api/http-client";
 import { kanjiCharacters } from "@/src/lib/japanese/normalize";
 import {

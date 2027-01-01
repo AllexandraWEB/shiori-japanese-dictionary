@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Footer } from "@/src/components/layout/footer";
+import { Footer } from "@/src/components/(layout)/footer";
 
 export default function MainLayout({ children }: { children: ReactNode }) {
   return (
